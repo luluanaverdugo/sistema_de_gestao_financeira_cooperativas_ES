@@ -154,8 +154,11 @@ export default function HomeScreen() {
               <Text style={styles.navText}>Saídas</Text>
             </TouchableOpacity>
 
-            {/* Botão Objetivos */}
-            <TouchableOpacity style={styles.navItem}>
+            {/* Botão Objetivos (Conectado a /alvo) */}
+            <TouchableOpacity
+              style={styles.navItem}
+              onPress={() => router.push('/alvo')}
+            >
               <View style={styles.iconCircle}>
                 <Target size={30} color="#FFF" />
               </View>
@@ -215,7 +218,11 @@ export default function HomeScreen() {
           </View>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.tabItem}>
+        {/* Botão Alvo conectado */}
+        <TouchableOpacity
+          style={styles.tabItem}
+          onPress={() => router.replace('/alvo')}
+        >
           <Target size={24} color="#5F6368" />
           <Text style={styles.tabText}>Alvo</Text>
         </TouchableOpacity>

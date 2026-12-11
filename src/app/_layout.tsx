@@ -14,6 +14,7 @@ export default function RootLayout() {
           <Stack.Screen name="cofrinho" />
           <Stack.Screen name="caixinha-detalhe" />
           <Stack.Screen name="extrato" />
+          <Stack.Screen name="alvo" />
         </Stack>
       </CofrinhoProvider>
     </FinancasProvider>

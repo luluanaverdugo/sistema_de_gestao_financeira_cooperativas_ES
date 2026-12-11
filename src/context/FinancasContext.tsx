@@ -9,9 +9,16 @@ export interface TransacaoFinanceira {
   data: string;
 }
 
+export interface AlvoGasto {
+  id: string;
+  categoria: string;
+  limite: number;
+}
+
 interface FinancasContextData {
   transacoes: TransacaoFinanceira[];
   categorias: string[];
+  alvosGastos: AlvoGasto[];
   adicionarTransacao: (
     tipo: 'entrada' | 'saida',
     descricao: string,
@@ -19,6 +26,8 @@ interface FinancasContextData {
     categoria?: string
   ) => void;
   adicionarCategoria: (nome: string) => void;
+  adicionarAlvoGasto: (categoria: string, limite: number) => void;
+  removerAlvoGasto: (id: string) => void;
 }
 
 const FinancasContext = createContext<FinancasContextData>({} as FinancasContextData);
@@ -26,6 +35,7 @@ const FinancasContext = createContext<FinancasContextData>({} as FinancasContext
 export function FinancasProvider({ children }: { children: React.ReactNode }) {
   const [transacoes, setTransacoes] = useState<TransacaoFinanceira[]>([]);
   const [categorias, setCategorias] = useState<string[]>([]);
+  const [alvosGastos, setAlvosGastos] = useState<AlvoGasto[]>([]);
 
   function adicionarCategoria(nome: string) {
     const limpa = nome.trim();
@@ -69,13 +79,48 @@ export function FinancasProvider({ children }: { children: React.ReactNode }) {
     setTransacoes((prev) => [nova, ...prev]);
   }
 
+  function adicionarAlvoGasto(categoria: string, limite: number) {
+    const catLimpa = categoria.trim();
+    if (!catLimpa || limite <= 0) return;
+
+    adicionarCategoria(catLimpa);
+
+    const limiteExato = Math.round(limite * 100) / 100;
+
+    setAlvosGastos((prev) => {
+      const existente = prev.find(
+        (a) => a.categoria.toLowerCase() === catLimpa.toLowerCase()
+      );
+      if (existente) {
+        return prev.map((a) =>
+          a.id === existente.id ? { ...a, limite: limiteExato } : a
+        );
+      }
+      return [
+        {
+          id: String(Date.now()),
+          categoria: catLimpa,
+          limite: limiteExato,
+        },
+        ...prev,
+      ];
+    });
+  }
+
+  function removerAlvoGasto(id: string) {
+    setAlvosGastos((prev) => prev.filter((a) => a.id !== id));
+  }
+
   return (
     <FinancasContext.Provider
       value={{
         transacoes,
         categorias,
+        alvosGastos,
         adicionarTransacao,
         adicionarCategoria,
+        adicionarAlvoGasto,
+        removerAlvoGasto,
       }}
     >
       {children}

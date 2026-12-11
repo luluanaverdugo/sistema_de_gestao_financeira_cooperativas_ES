@@ -30,11 +30,9 @@ export default function ExtratoScreen() {
   const { filtroInicial } = useLocalSearchParams<{ filtroInicial?: string }>();
   const { transacoes, categorias, adicionarTransacao } = useFinancas();
 
-  // Filtro ativo: 'total' | 'entrada' | 'saida' | '<nome da categoria>'
   const [filtroAtivo, setFiltroAtivo] = useState<string>(filtroInicial || 'total');
   const [menuAberto, setMenuAberto] = useState(false);
 
-  // Estados do formulário (usado apenas em 'entrada' ou 'saida')
   const [descricao, setDescricao] = useState('');
   const [valorInput, setValorInput] = useState('');
   const [categoriaSelecionada, setCategoriaSelecionada] = useState<string>('');
@@ -96,7 +94,6 @@ export default function ExtratoScreen() {
     setCategoriaSelecionada('');
   }
 
-  // Filtragem das transações de acordo com a opção escolhida na seta
   const transacoesFiltradas = transacoes.filter((item) => {
     if (filtroAtivo === 'total') return true;
     if (filtroAtivo === 'entrada') return item.tipo === 'entrada';
@@ -104,7 +101,6 @@ export default function ExtratoScreen() {
     return item.categoria?.toLowerCase() === filtroAtivo.toLowerCase();
   });
 
-  // Agrupa transações por data para exibir igual à tela Extrato Total
   const datasUnicas = Array.from(new Set(transacoesFiltradas.map((t) => t.data)));
 
   const podeAdicionar = filtroAtivo === 'entrada' || filtroAtivo === 'saida';
@@ -140,7 +136,7 @@ export default function ExtratoScreen() {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}
       >
-        {/* 2. TÍTULO E SUBTÍTULO (IGUAL AO EXTRATO TOTAL) */}
+        {/* 2. TÍTULO E SUBTÍTULO */}
         <Text style={styles.pageTitle}>Extrato</Text>
         <Text style={styles.pageSubtitle}>Aqui você organiza sua renda.</Text>
 
@@ -162,7 +158,6 @@ export default function ExtratoScreen() {
 
           {menuAberto && (
             <View style={styles.dropdownMenu}>
-              {/* Opções fixas: Entrada, Saída e Total */}
               {[
                 { key: 'entrada', label: 'Entrada' },
                 { key: 'saida', label: 'Saída' },
@@ -190,7 +185,6 @@ export default function ExtratoScreen() {
                 </TouchableOpacity>
               ))}
 
-              {/* Categorias Personalizadas criadas pelo usuário */}
               {categorias.length > 0 && (
                 <>
                   <View style={styles.dropdownDivider} />
@@ -254,7 +248,6 @@ export default function ExtratoScreen() {
               onChangeText={handleChangeValor}
             />
 
-            {/* Seleção de Categoria Personalizada (Opcional) */}
             <Text style={styles.catLabel}>
               Categoria personalizada (opcional):
             </Text>
@@ -264,7 +257,6 @@ export default function ExtratoScreen() {
               showsHorizontalScrollIndicator={false}
               style={styles.catChipsRow}
             >
-              {/* Opção Sem Categoria */}
               <TouchableOpacity
                 style={[
                   styles.catChip,
@@ -289,7 +281,6 @@ export default function ExtratoScreen() {
                 </Text>
               </TouchableOpacity>
 
-              {/* Categorias já criadas anteriormente */}
               {categorias.map((cat) => (
                 <TouchableOpacity
                   key={cat}
@@ -317,7 +308,6 @@ export default function ExtratoScreen() {
                 </TouchableOpacity>
               ))}
 
-              {/* Botão + Nova Categoria */}
               <TouchableOpacity
                 style={[
                   styles.catChip,
@@ -366,7 +356,7 @@ export default function ExtratoScreen() {
           </View>
         )}
 
-        {/* 5. LISTA DE TRANSAÇÕES (ESTILO EXTRATO TOTAL) */}
+        {/* 5. LISTA DE TRANSAÇÕES */}
         {transacoesFiltradas.length === 0 ? (
           <View style={styles.emptyBox}>
             <Text style={styles.emptyText}>
@@ -431,7 +421,11 @@ export default function ExtratoScreen() {
           <Text style={styles.tabText}>Início</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.tabItem}>
+        {/* Botão Alvo conectado */}
+        <TouchableOpacity
+          style={styles.tabItem}
+          onPress={() => router.replace('/alvo')}
+        >
           <Target size={24} color="#5F6368" />
           <Text style={styles.tabText}>Alvo</Text>
         </TouchableOpacity>

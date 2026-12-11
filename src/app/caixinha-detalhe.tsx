@@ -56,21 +56,17 @@ export default function CaixinhaDetalheScreen() {
     });
   }
 
-  // Converte texto digitado com vírgula ou ponto (ex: "55,55" ou "55.55") para número decimal
   function parseValorDecimal(texto: string): number {
     const limpo = texto.trim().replace(/[^\d.,]/g, '');
     if (!limpo) return NaN;
 
-    // Se houver vírgula e ponto (ex: 1.250,55), remove os pontos de milhar e troca vírgula por ponto
     if (limpo.includes(',') && limpo.includes('.')) {
       return parseFloat(limpo.replace(/\./g, '').replace(',', '.'));
     }
 
-    // Troca vírgula por ponto (ex: 55,55 -> 55.55)
     return parseFloat(limpo.replace(',', '.'));
   }
 
-  // Filtra caracteres enquanto o usuário digita, permitindo números, vírgula e ponto
   function handleChangeValor(texto: string) {
     const apenasValidos = texto.replace(/[^0-9.,]/g, '');
     setValorInput(apenasValidos);
@@ -84,7 +80,6 @@ export default function CaixinhaDetalheScreen() {
       return;
     }
 
-    // Arredonda para 2 casas decimais para evitar imprecisões de ponto flutuante
     const valorExato = Math.round(valorNumerico * 100) / 100;
 
     if (tipo === 'retirada' && valorExato > caixinha!.valorGuardado) {
@@ -109,7 +104,6 @@ export default function CaixinhaDetalheScreen() {
       setValorInput('');
       setDescricaoInput('');
 
-      // Verifica se acabou de atingir o limite do objetivo com essa entrada
       if (
         tipo === 'entrada' &&
         saldoAnterior < caixinha!.objetivoValor &&
@@ -269,7 +263,11 @@ export default function CaixinhaDetalheScreen() {
           <Text style={styles.tabText}>Início</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.tabItem}>
+        {/* Botão Alvo conectado */}
+        <TouchableOpacity
+          style={styles.tabItem}
+          onPress={() => router.replace('/alvo')}
+        >
           <Target size={24} color="#5F6368" />
           <Text style={styles.tabText}>Alvo</Text>
         </TouchableOpacity>

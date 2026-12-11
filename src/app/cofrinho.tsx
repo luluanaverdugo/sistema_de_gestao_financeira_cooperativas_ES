@@ -1,24 +1,24 @@
 import { useRouter } from 'expo-router';
 import {
-    Bell,
-    ChevronRight,
-    Home,
-    PiggyBank,
-    Settings,
-    Target,
+  Bell,
+  ChevronRight,
+  Home,
+  PiggyBank,
+  Settings,
+  Target,
 } from 'lucide-react-native';
 import { useState } from 'react';
 import {
-    Alert,
-    Image,
-    SafeAreaView,
-    ScrollView,
-    StatusBar,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  Alert,
+  Image,
+  SafeAreaView,
+  ScrollView,
+  StatusBar,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from 'react-native';
 import { useCofrinho } from '../context/CofrinhoContext';
 
@@ -54,7 +54,6 @@ export default function CofrinhoScreen() {
 
     adicionarCaixinha(nomeObjetivo.trim(), numeroLimpo, observacoes.trim());
 
-    // Limpa os campos após criar
     setNomeObjetivo('');
     setValorDesejado('');
     setObservacoes('');
@@ -119,7 +118,7 @@ export default function CofrinhoScreen() {
               style={styles.valueInput}
               placeholder="0,00"
               placeholderTextColor="#64748B"
-              keyboardType="numeric"
+              keyboardType="decimal-pad"
               value={valorDesejado}
               onChangeText={setValorDesejado}
             />
@@ -192,7 +191,11 @@ export default function CofrinhoScreen() {
           <Text style={styles.tabText}>Início</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.tabItem}>
+        {/* Botão Alvo conectado */}
+        <TouchableOpacity
+          style={styles.tabItem}
+          onPress={() => router.replace('/alvo')}
+        >
           <Target size={24} color="#5F6368" />
           <Text style={styles.tabText}>Alvo</Text>
         </TouchableOpacity>
