@@ -1,56 +1,74 @@
-# Welcome to your Expo app 👋
+# ContaAki — Gestão e Educação Financeira Pessoal
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicativo mobile de gestão financeira pessoal desenvolvido com **React Native** e **Expo Router**, projetado para oferecer uma experiência simples, acessível e visualmente intuitiva para jovens, adultos e idosos acompanharem suas entradas, saídas, metas de gastos (alvos) e reservas financeiras (cofrinho/caixinhas).
 
-## Get started
+> Projeto Integrador da disciplina de **Engenharia de Software** — Bacharelado em Engenharia da Computação, **Instituto Federal do Rio de Janeiro (IFRJ) - Campus Niterói** (Semestre 2026.2).
 
-1. Install dependencies
+---
 
-   ```bash
-   npm install
-   ```
+## 📋 Sobre o Projeto
 
-2. Start the app
+O **ContaAki** resolve o problema do controle financeiro feito por meio de anotações dispersas ou planilhas complexas, oferecendo uma visão consolidada e acessível das finanças pessoais diretamente no celular.
 
-   ```bash
-   npx expo start
-   ```
+### Principais Funcionalidades Implementadas
+- **Fluxo de Entrada e Autenticação:** Telas iniciais, estado de carregamento animado e login.
+- **Dashboard Inicial (`home`):**
+  - Atalhos rápidos para **Entradas**, **Saídas**, **Objetivos (Alvos)** e **Extrato Total**.
+  - **Resumo Mensal dinâmico**, calculando automaticamente o total recebido, total gasto, valor guardado nas caixinhas e saldo atual.
+- **Extrato e Categorias Personalizadas (`extrato`):**
+  - Seletor suspenso no topo esquerdo para alternar entre **Entrada**, **Saída**, **Total** e **categorias personalizadas**.
+  - Cadastro de entradas e saídas com suporte a **valores decimais** (centavos) e criação/reaproveitamento de categorias personalizadas (ex.: *Água*, *Alimentação*).
+  - Visão **Total** apenas de leitura (bloqueando adições acidentais na visualização consolidada).
+- **Cofrinho / Caixinhas (`cofrinho` e `caixinha-detalhe`):**
+  - Criação de caixinhas com objetivo desejado e saldo inicial `R$ 0,00`.
+  - Depósitos e retiradas com validação contra saldo negativo e suporte a centavos.
+  - Aviso visual e alerta automático ao atingir a meta (`parabens voce atingiu o seu objetivo!!`).
+  - Integração automática com o **Extrato** e o **Resumo Mensal**, registrando a movimentação sob uma categoria com o nome da caixinha.
+- **Alvos de Gastos (`alvo`):**
+  - Definição de limites máximos de gastos por categoria (ex.: *Alimentação*).
+  - Soma automática de todas as saídas vinculadas à categoria, com feedback visual e textual acessível (**RNF11**):
+    - **Abaixo/no limite (verde):** *"Parabéns! Você está abaixo do seu limite esperado!"*
+    - **Acima do limite (vermelho):** *"O seu limite está acima do esperado!"*
+  - Cálculo dinâmico de pontuação baseado na quantidade de alvos dentro do limite.
 
-In the output, you'll find options to open the app in a
+---
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## 🛠️ Tecnologias Utilizadas
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### Front-end (Mobile)
+- [React Native](https://reactnative.dev/)
+- [Expo](https://expo.dev/) / **Expo Router** (navegação baseada em arquivos)
+- **TypeScript**
+- **React Context API** (`FinancasContext` e `CofrinhoContext`) para gerenciamento de estado global
+- [Lucide React Native](https://lucide.dev/) (ícones)
 
-## Get a fresh project
+### Back-end & Banco de Dados (Arquitetura do Projeto)
+- **Node.js + TypeScript** (API RESTful em camadas)
+- **Prisma ORM**
+- **PostgreSQL** (integridade referencial e tipos monetários `NUMERIC(12,2)`)
+- **JWT + bcrypt** (autenticação e segurança)
 
-When you're ready, run:
+---
 
-```bash
-npm run reset-project
-```
+## 📂 Estrutura do Projeto
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```text
+contaki-app/
+├── assets/
+│   └── images/
+│       ├── logo-contaki.png
+│       └── perfil_contaki.jpg
+└── src/
+    ├── app/
+    │   ├── _layout.tsx           # Configuração de rotas (Stack) e Providers globais
+    │   ├── index.tsx             # Tela inicial de entrada
+    │   ├── carregamento.tsx      # Tela de transição / loading
+    │   ├── login.tsx             # Tela de autenticação
+    │   ├── home.tsx              # Dashboard principal e resumo mensal
+    │   ├── extrato.tsx           # Extrato unificado, entradas, saídas e categorias
+    │   ├── alvo.tsx              # Gestão de alvos/limites de gastos por categoria
+    │   ├── cofrinho.tsx          # Criação e listagem de caixinhas
+    │   └── caixinha-detalhe.tsx  # Histórico, depósito e retirada de uma caixinha
+    └── context/
+        ├── FinancasContext.tsx   # Estado global de transações, categorias e alvos
+        └── CofrinhoContext.tsx   # Estado global de caixinhas integrado ao extrato
