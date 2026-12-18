@@ -17,6 +17,7 @@ Os modos usam o nome `contaaki_django` em servidores distintos. Trocar de modo n
 1. Extraia o ZIP inteiro, por exemplo em `C:\Projetos\ContaAki`. Abra o Docker Desktop com contêineres Linux e espere o mecanismo iniciar.
 2. Abra o PowerShell **na pasta que contém `iniciar.bat`**. Confirme a instalação com `docker compose version`. Use Compose v2 atualizado. A primeira execução baixa as imagens e as dependências.
 3. Para o modo físico, confirme no Workbench que o MySQL Server aceita conexões TCP em `127.0.0.1:3306`. O arquivo `compose.windows.yaml` liga a API ao Windows por `host.docker.internal`. As portas 8000 e 8081 são publicadas apenas no computador. O modo padrão do Windows dispensa a opção de rede do host.
+Em caso de haver portas já ocupadas, tente o comando `netstat -ano | findstr :NUMERO_DA_PORTA_PARA_LIBERAR (ex:. 8080)`, necessita-se que as portas: 3306, 8000 e 8081.
 4. Execute **um** dos comandos da tabela. No modo físico digite a senha do MySQL quando o terminal solicitar. Os caracteres ficam ocultos.
 
 | Opção | PowerShell |
